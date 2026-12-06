@@ -1,4 +1,4 @@
-dateModified: 1795284450
+dateModified: 1796574717
 email:
   fromEmail: admin@hypotheca.ddev.site
   fromName: Hypotheca
@@ -61,6 +61,11 @@ meta:
     f34f6c98-2cd0-4993-a950-e99ec109c061: 'Chiffres clés' # Chiffres clés
     f4527332-1980-4007-b166-dff2e09c47b9: 'Foire aux questions' # Foire aux questions
 plugins:
+  seomatic:
+    edition: standard
+    enabled: true
+    licenseKey: 9THDXT3M4BJ9VEIJ85Q5WVZ4
+    schemaVersion: 3.0.13
   vite:
     edition: standard
     enabled: true

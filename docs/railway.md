@@ -36,7 +36,8 @@ Le dépôt contient tout ce qu'il faut :
    MAIL_FROM_NAME=Hypotheca
    ```
 
-   Passer `CRAFT_DISALLOW_ROBOTS=false` au lancement public.
+   Passer `CRAFT_DISALLOW_ROBOTS=false` au lancement public : cette seule variable ouvre
+   aussi l'indexation dans SEOmatic (balise robots, `robots.txt`), voir `config/seomatic.php`.
 
 ## Importer la base locale
 
@@ -75,3 +76,11 @@ docker run --rm -p 8099:8080 --env-file .env \
   -e CRAFT_ENVIRONMENT=production -e PRIMARY_SITE_URL=http://localhost:8099 \
   hypotheca-railway
 ```
+
+## SEO (SEOmatic)
+
+- Titres, descriptions, image de partage et données structurées (JSON-LD) sont produits par
+  `templates/_seo.twig` à partir du contenu : titre de l'entrée, texte d'introduction, photo de
+  la courtière, global « Coordonnées », blocs FAQ et grille des taux. Rien à régler dans l'admin.
+- Sitemap : `/sitemaps-1-sitemap.xml` (annoncé dans `/robots.txt`).
+- Après le lancement : ajouter le domaine dans Google Search Console et y soumettre le sitemap.

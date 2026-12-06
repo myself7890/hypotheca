@@ -1,0 +1,112 @@
+{#
+  Métadonnées SEO (SEOmatic), inclus par _layout.twig.
+  Tout vient du contenu : titre de l'entrée, texte d'introduction, photo de la courtière,
+  coordonnées (global « contact »), FAQ et grille des taux.
+  Une page peut préciser `seoDescription` avant d'étendre _layout.twig.
+#}
+{%- set entry = entry ?? null -%}
+{%- set brokerName = contact.contactName ?: siteName -%}
+{%- set brand = brokerName ~ ', courtière hypothécaire' -%}
+{%- set isHome = entry and entry.section.handle == 'home' -%}
+
+{#- Titre : « Page | Line Dandurand, courtière hypothécaire » ; accueil : « Line Dandurand, courtière hypothécaire | Hypotheca » -#}
+{%- do seomatic.site.siteName(brand) -%}
+{%- if isHome -%}
+  {%- do seomatic.meta.seoTitle(brand ~ ' | Hypotheca') -%}
+  {%- do seomatic.meta.siteNamePosition('none') -%}
+{%- elseif entry -%}
+  {%- do seomatic.meta.seoTitle(entry.title) -%}
+  {%- do seomatic.meta.siteNamePosition('after') -%}
+{%- endif -%}
+
+{#- Description : texte d'intro de la page, sinon celui de l'accueil (SEOmatic coupe à 155 caractères) -#}
+{%- set homeIntro = homeEntry ? homeEntry.introText|striptags|trim : '' -%}
+{%- set description = seoDescription ?? (entry and entry.introText is defined ? entry.introText|striptags|trim : '') -%}
+{%- do seomatic.meta.seoDescription(description ?: homeIntro) -%}
+
+{#- Image de partage : photo de la courtière -#}
+{%- if homePhoto -%}
+  {%- set socialImage = { width: 1200 } -%}
+  {#- true : URL finale du fichier, pas l'action qui génère la transformation -#}
+  {%- do seomatic.meta.seoImage(homePhoto.getUrl(socialImage, true)) -%}
+  {%- do seomatic.meta.seoImageWidth(homePhoto.getWidth(socialImage)) -%}
+  {%- do seomatic.meta.seoImageHeight(homePhoto.getHeight(socialImage)) -%}
+  {%- do seomatic.meta.seoImageDescription(brand) -%}
+  {#- Photo en portrait : la carte « summary » l'affiche sans la recadrer en bandeau -#}
+  {%- do seomatic.meta.twitterCard('summary') -%}
+{%- endif -%}
+
+{#- Pas de compte X/Twitter : on retire les balises qui sortiraient « @ » -#}
+{%- do seomatic.tag.get('twitter:creator').include(false) -%}
+{%- do seomatic.tag.get('twitter:site').include(false) -%}
+
+{#- Identité (JSON-LD) : une courtière est un « FinancialService » au sens de schema.org -#}
+{%- set identityId = siteUrl ~ '#identity' -%}
+{%- do seomatic.jsonLd.create({
+  type: 'FinancialService',
+  key: 'identity',
+  id: identityId,
+  name: brand,
+  alternateName: brokerName,
+  description: homeIntro,
+  url: siteUrl,
+  telephone: contact.phone,
+  email: contact.email,
+  image: homePhoto ? homePhoto.getUrl({ width: 800 }, true) : null,
+  knowsLanguage: currentSite.language,
+  brand: { type: 'Brand', name: 'Hypotheca' },
+  founder: { type: 'Person', name: brokerName, jobTitle: 'Courtière hypothécaire' },
+}) -%}
+
+{#- La page (WebPage) renvoie à cette identité ; pas de « creator » (agence web) à déclarer -#}
+{%- do seomatic.jsonLd.get('mainEntityOfPage').setAttributes({
+  author: { id: identityId },
+  copyrightHolder: { id: identityId },
+  publisher: { id: identityId },
+  creator: null,
+}) -%}
+{%- do seomatic.jsonLd.get('creator').include(false) -%}
+
+{#- FAQ (JSON-LD) : questions des blocs « Foire aux questions » de la page -#}
+{%- set contentBlocks = entry ? entry.contentBlocks ?? null : null -%}
+{%- if contentBlocks -%}
+  {%- set questions = [] -%}
+  {%- for block in contentBlocks.type('faq').all() -%}
+    {%- for row in block.faqItems ?? [] -%}
+      {%- if row.question|trim and row.answer|trim -%}
+        {%- set questions = questions|merge([{
+          type: 'Question',
+          name: row.question|trim,
+          acceptedAnswer: { type: 'Answer', text: row.answer|trim },
+        }]) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if questions -%}
+    {%- do seomatic.jsonLd.create({ type: 'FAQPage', key: 'faq', mainEntity: questions }) -%}
+  {%- endif -%}
+{%- endif -%}
+
+{#- Taux (JSON-LD) : un prêt hypothécaire par terme de la grille -#}
+{%- if entry and entry.section.handle == 'rates' -%}
+  {%- set loans = [] -%}
+  {%- for row in entry.rateItems ?? [] -%}
+    {%- if row.term|trim and row.rate is numeric -%}
+      {%- set loans = loans|merge([{
+        type: 'MortgageLoan',
+        name: 'Prêt hypothécaire ' ~ row.term|trim,
+        interestRate: row.rate + 0,
+        currency: 'CAD',
+        provider: { id: identityId },
+      }]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if loans -%}
+    {%- do seomatic.jsonLd.create({
+      type: 'ItemList',
+      key: 'rates',
+      name: entry.title,
+      itemListElement: loans|map((loan, i) => { type: 'ListItem', position: i + 1, item: loan }),
+    }) -%}
+  {%- endif -%}
+{%- endif -%}
