@@ -1,70 +1,34 @@
 {#
-  Métadonnées SEO (SEOmatic), inclus par _layout.twig.
-  Tout vient du contenu : titre de l'entrée, texte d'introduction, photo de la courtière,
-  coordonnées (global « contact »), FAQ et grille des taux.
+  Métadonnées SEO propres à chaque page (SEOmatic), inclus par _layout.twig.
+  Les valeurs générales (nom du site, identité, image et description par défaut) sont dans
+  SEOmatic → Réglages globaux / Paramètres du site : posées par une migration, modifiables dans l'admin.
+  Ici : titre et description de la page, FAQ et grille des taux en JSON-LD.
   Une page peut préciser `seoDescription` avant d'étendre _layout.twig.
-#}
+-#}
 {%- set entry = entry ?? null -%}
-{%- set brokerName = contact.contactName ?: siteName -%}
-{%- set brand = brokerName ~ ', courtière hypothécaire' -%}
-{%- set isHome = entry and entry.section.handle == 'home' -%}
 
 {#- Titre : « Page | Line Dandurand, courtière hypothécaire » ; accueil : « Line Dandurand, courtière hypothécaire | Hypotheca » -#}
-{%- do seomatic.site.siteName(brand) -%}
-{%- if isHome -%}
-  {%- do seomatic.meta.seoTitle(brand ~ ' | Hypotheca') -%}
+{%- if entry and entry.section.handle == 'home' -%}
+  {%- do seomatic.meta.seoTitle(seomatic.site.siteName ~ ' | ' ~ seomatic.site.siteAlternateName) -%}
   {%- do seomatic.meta.siteNamePosition('none') -%}
 {%- elseif entry -%}
   {%- do seomatic.meta.seoTitle(entry.title) -%}
   {%- do seomatic.meta.siteNamePosition('after') -%}
 {%- endif -%}
 
-{#- Description : texte d'intro de la page, sinon celui de l'accueil (SEOmatic coupe à 155 caractères) -#}
-{%- set homeIntro = homeEntry ? homeEntry.introText|striptags|trim : '' -%}
+{#- Description : texte d'intro de la page, sinon celle des Réglages globaux (SEOmatic coupe à 155 caractères) -#}
 {%- set description = seoDescription ?? (entry and entry.introText is defined ? entry.introText|striptags|trim : '') -%}
-{%- do seomatic.meta.seoDescription(description ?: homeIntro) -%}
-
-{#- Image de partage : photo de la courtière -#}
-{%- if homePhoto -%}
-  {%- set socialImage = { width: 1200 } -%}
-  {#- true : URL finale du fichier, pas l'action qui génère la transformation -#}
-  {%- do seomatic.meta.seoImage(homePhoto.getUrl(socialImage, true)) -%}
-  {%- do seomatic.meta.seoImageWidth(homePhoto.getWidth(socialImage)) -%}
-  {%- do seomatic.meta.seoImageHeight(homePhoto.getHeight(socialImage)) -%}
-  {%- do seomatic.meta.seoImageDescription(brand) -%}
-  {#- Photo en portrait : la carte « summary » l'affiche sans la recadrer en bandeau -#}
-  {%- do seomatic.meta.twitterCard('summary') -%}
+{%- if description -%}
+  {%- do seomatic.meta.seoDescription(description) -%}
 {%- endif -%}
 
 {#- Pas de compte X/Twitter : on retire les balises qui sortiraient « @ » -#}
 {%- do seomatic.tag.get('twitter:creator').include(false) -%}
 {%- do seomatic.tag.get('twitter:site').include(false) -%}
 
-{#- Identité (JSON-LD) : une courtière est un « FinancialService » au sens de schema.org -#}
-{%- set identityId = siteUrl ~ '#identity' -%}
-{%- do seomatic.jsonLd.create({
-  type: 'FinancialService',
-  key: 'identity',
-  id: identityId,
-  name: brand,
-  alternateName: brokerName,
-  description: homeIntro,
-  url: siteUrl,
-  telephone: contact.phone,
-  email: contact.email,
-  image: homePhoto ? homePhoto.getUrl({ width: 800 }, true) : null,
-  knowsLanguage: currentSite.language,
-  brand: { type: 'Brand', name: 'Hypotheca' },
-  founder: { type: 'Person', name: brokerName, jobTitle: 'Courtière hypothécaire' },
-}) -%}
-
-{#- La page (WebPage) renvoie à cette identité ; pas de « creator » (agence web) à déclarer -#}
-{%- do seomatic.jsonLd.get('mainEntityOfPage').setAttributes({
-  author: { id: identityId },
-  copyrightHolder: { id: identityId },
-  publisher: { id: identityId },
-  creator: null,
-}) -%}
+{#- La page (WebPage) est publiée par l'identité du site ; pas de « creator » (agence web) à déclarer -#}
+{%- set identityId = parseEnv(seomatic.site.identity.genericUrl) ~ '#identity' -%}
+{%- do seomatic.jsonLd.get('mainEntityOfPage').setAttributes({ publisher: { id: identityId }, creator: null }) -%}
 {%- do seomatic.jsonLd.get('creator').include(false) -%}
 
 {#- FAQ (JSON-LD) : questions des blocs « Foire aux questions » de la page -#}

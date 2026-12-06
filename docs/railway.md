@@ -79,8 +79,14 @@ docker run --rm -p 8099:8080 --env-file .env \
 
 ## SEO (SEOmatic)
 
-- Titres, descriptions, image de partage et données structurées (JSON-LD) sont produits par
-  `templates/_seo.twig` à partir du contenu : titre de l'entrée, texte d'introduction, photo de
-  la courtière, global « Coordonnées », blocs FAQ et grille des taux. Rien à régler dans l'admin.
+- **Valeurs générales** (nom du site, identité de la courtière, description et image par défaut) :
+  SEOmatic → Réglages globaux et Paramètres du site. Posées par la migration
+  `m261206_120000_seomatic_globals` (appliquée par `craft up`), puis modifiables dans l'admin.
+  Le téléphone et le courriel y sont copiés depuis « Coordonnées » : un changement doit être fait aux deux endroits.
+- **Chaque page** : titre, description, FAQ et grille des taux en JSON-LD viennent du contenu,
+  via `templates/_seo.twig`.
+- **Contenu pour les robots** : `templates/_prerender.twig` sert le texte des pages en HTML.
+  Une nouvelle page ou un nouveau type de bloc dans Vue doit aussi y être ajouté.
 - Sitemap : `/sitemaps-1-sitemap.xml` (annoncé dans `/robots.txt`).
-- Après le lancement : ajouter le domaine dans Google Search Console et y soumettre le sitemap.
+- Après le lancement : ajouter le domaine dans Google Search Console, y soumettre le sitemap,
+  et coller le code de vérification dans SEOmatic → Paramètres du site.
