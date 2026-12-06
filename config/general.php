@@ -19,6 +19,8 @@ return GeneralConfig::create()
     ->omitScriptNameInUrls()
     // Preload Single entries as Twig variables
     ->preloadSingles()
+    // Append ?v=<date de modification> to asset URLs so they can be cached for a long time
+    ->revAssetUrls()
     // Prevent user enumeration attacks
     ->preventUserEnumeration()
     // Prevent the front-end Login page
