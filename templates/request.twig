@@ -1,8 +1,5 @@
 {% extends '_layout.twig' %}
 
-{# Description SEO : l'introduction contient des consignes du formulaire, peu utiles dans Google #}
-{% set seoDescription = 'Demande hypothécaire en ligne avec ' ~ (contact.contactName ?: siteName) ~ ', courtière hypothécaire : je reviens vers vous dans les meilleurs délais, sans frais ni engagement.' %}
-
 {% set page = {
   name: 'request',
   request: {

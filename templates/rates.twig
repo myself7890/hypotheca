@@ -1,7 +1,5 @@
 {% extends '_layout.twig' %}
 
-{# Description SEO quand le texte d'introduction est vide #}
-{% set seoDescription = entry.introText|striptags|trim ?: 'Taux hypothécaires négociés par ' ~ (contact.contactName ?: siteName) ~ ', courtière hypothécaire : grille à jour au ' ~ entry.dateUpdated|date('long') ~ ' et calculateur de paiements.' %}
 {% set homeEntry = craft.entries.section('home').one() %}
 {% set photo = homeEntry ? homeEntry.brokerPhoto.one() : null %}
 

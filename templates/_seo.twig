@@ -1,26 +1,10 @@
 {#
-  Métadonnées SEO propres à chaque page (SEOmatic), inclus par _layout.twig.
-  Les valeurs générales (nom du site, identité, image et description par défaut) sont dans
-  SEOmatic → Réglages globaux / Paramètres du site : posées par une migration, modifiables dans l'admin.
-  Ici : titre et description de la page, FAQ et grille des taux en JSON-LD.
-  Une page peut préciser `seoDescription` avant d'étendre _layout.twig.
+  Compléments SEO (SEOmatic), inclus par _layout.twig.
+  Titres, descriptions, images, identité : SEOmatic → Réglages globaux, Paramètres du site et
+  Content SEO (posés par des migrations, modifiables dans l'admin).
+  Ici, seulement ce que l'admin ne sait pas faire : FAQ et grille des taux en JSON-LD.
 -#}
 {%- set entry = entry ?? null -%}
-
-{#- Titre : « Page | Line Dandurand, courtière hypothécaire » ; accueil : « Line Dandurand, courtière hypothécaire | Hypotheca » -#}
-{%- if entry and entry.section.handle == 'home' -%}
-  {%- do seomatic.meta.seoTitle(seomatic.site.siteName ~ ' | ' ~ seomatic.site.siteAlternateName) -%}
-  {%- do seomatic.meta.siteNamePosition('none') -%}
-{%- elseif entry -%}
-  {%- do seomatic.meta.seoTitle(entry.title) -%}
-  {%- do seomatic.meta.siteNamePosition('after') -%}
-{%- endif -%}
-
-{#- Description : texte d'intro de la page, sinon celle des Réglages globaux (SEOmatic coupe à 155 caractères) -#}
-{%- set description = seoDescription ?? (entry and entry.introText is defined ? entry.introText|striptags|trim : '') -%}
-{%- if description -%}
-  {%- do seomatic.meta.seoDescription(description) -%}
-{%- endif -%}
 
 {#- Pas de compte X/Twitter : on retire les balises qui sortiraient « @ » -#}
 {%- do seomatic.tag.get('twitter:creator').include(false) -%}

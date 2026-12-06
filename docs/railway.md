@@ -83,8 +83,9 @@ docker run --rm -p 8099:8080 --env-file .env \
   SEOmatic → Réglages globaux et Paramètres du site. Posées par la migration
   `m261206_120000_seomatic_globals` (appliquée par `craft up`), puis modifiables dans l'admin.
   Le téléphone et le courriel y sont copiés depuis « Coordonnées » : un changement doit être fait aux deux endroits.
-- **Chaque page** : titre, description, FAQ et grille des taux en JSON-LD viennent du contenu,
-  via `templates/_seo.twig`.
+- **Chaque section** (titre, description, image, type de page, sitemap) : SEOmatic → Content SEO.
+  Posé par la migration `m261206_130000_seomatic_content`, modifiable dans l'admin.
+- **FAQ et grille des taux en JSON-LD** : générées depuis le contenu par `templates/_seo.twig`.
 - **Contenu pour les robots** : `templates/_prerender.twig` sert le texte des pages en HTML.
   Une nouvelle page ou un nouveau type de bloc dans Vue doit aussi y être ajouté.
 - Sitemap : `/sitemaps-1-sitemap.xml` (annoncé dans `/robots.txt`).
