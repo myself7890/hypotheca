@@ -8,9 +8,9 @@
   --c-mist: #ececee;
   --c-line: #e3e4e8;
   --c-text: #3b3f47;
-  --font-title: 'Montserrat', system-ui, sans-serif;
-  --font-body: 'Open Sans', system-ui, sans-serif;
-  --font-script: 'Caveat', cursive;
+  --font-title: 'Montserrat Variable', system-ui, sans-serif;
+  --font-body: 'Open Sans Variable', system-ui, sans-serif;
+  --font-script: 'Caveat Variable', cursive;
   --gutter: clamp(1.25rem, 5vw, 3.2rem);
   --max: 1200px;
 }

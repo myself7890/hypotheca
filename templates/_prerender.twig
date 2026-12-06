@@ -58,7 +58,8 @@
   <main>
     {%- if home -%}
       <section>
-        {%- if home.photo %}<img src="{{ home.photo.url }}" alt="{{ home.photo.alt }}">{% endif -%}
+        {#- mêmes srcset/sizes que HeroBanner.vue : le navigateur ne télécharge qu'une seule image -#}
+        {%- if home.photo %}<img src="{{ home.photo.url }}" srcset="{{ home.photo.srcset }}" sizes="{{ home.photo.sizes }}" width="{{ home.photo.width }}" height="{{ home.photo.height }}" alt="{{ home.photo.alt }}">{% endif -%}
         <p>{{ home.brokerName }}, courtière hypothécaire</p>
         {#- h1 sur l'accueil ; ailleurs la page a son propre h1 -#}
         {%- set heroTag = page.name == 'home' ? 'h1' : 'p' -%}

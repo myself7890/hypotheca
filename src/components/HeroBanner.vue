@@ -23,7 +23,16 @@ const bannerStyle = computed(() =>
   <div class="banner" :class="{ 'has-bg': home.background }" :style="bannerStyle">
     <div class="inner container">
       <div class="portrait">
-        <img v-if="home.photo" :src="home.photo.url" :alt="home.photo.alt" />
+        <img
+          v-if="home.photo"
+          :src="home.photo.url"
+          :srcset="home.photo.srcset"
+          :sizes="home.photo.sizes"
+          :width="home.photo.width"
+          :height="home.photo.height"
+          :alt="home.photo.alt"
+          fetchpriority="high"
+        />
         <span v-else class="placeholder">[Photo de la courtière]</span>
       </div>
 

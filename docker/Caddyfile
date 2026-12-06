@@ -11,5 +11,9 @@
 	@dist path /dist/*
 	header @dist Cache-Control "public, max-age=31536000, immutable"
 
+	# Images Craft : les URL portent ?v=… (revAssetUrls), qui change quand l'image change
+	@uploads path /uploads/*
+	header @uploads Cache-Control "public, max-age=31536000"
+
 	php_server
 }

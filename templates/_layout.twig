@@ -11,6 +11,24 @@
 {% set homePhoto = homeEntry ? homeEntry.brokerPhoto.one() : null %}
 {% set homeBg = homeEntry ? homeEntry.heroBackground.one() : null %}
 
+{# Photo du hero : WebP en plusieurs largeurs, le navigateur choisit selon l'affichage réel
+   (≈ 28vh de large sous 820px, ≈ 40vh au-delà, voir HeroBanner.vue). #}
+{% if homePhoto %}
+  {# Jamais plus large que l'original : Craft agrandirait l'image pour rien. #}
+  {% set photoWidths = [320, 480, 640, 960, 1280]|filter(w => w < homePhoto.width)|merge([homePhoto.width]) %}
+  {% set photoSrcset = photoWidths
+    |map(w => homePhoto.getUrl({ width: w, format: 'webp' }) ~ ' ' ~ w ~ 'w')
+    |join(', ') %}
+  {% set heroPhoto = {
+    url: homePhoto.getUrl({ width: min(640, homePhoto.width), format: 'webp' }),
+    srcset: photoSrcset,
+    sizes: '(max-width: 820px) min(300px, 28vh), min(520px, 40vh)',
+    width: homePhoto.width,
+    height: homePhoto.height,
+    alt: homeEntry.brokerName,
+  } %}
+{% endif %}
+
 {% set page = {
   site: { name: siteName, url: siteUrl },
   home: homeEntry ? {
@@ -20,7 +38,7 @@
     licenseNotice: homeEntry.licenseNotice,
     intro: homeEntry.introText,
     ctaLabel: homeEntry.ctaLabel,
-    photo: homePhoto ? { url: homePhoto.getUrl({ width: 1400 }), alt: homeEntry.brokerName } : null,
+    photo: heroPhoto ?? null,
     background: homeBg ? homeBg.getUrl({ width: 2400 }) : null,
   } : null,
   contact: {
@@ -44,9 +62,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  {# La photo du hero est souvent l'élément LCP : on la charge dès le <head>, sans attendre Vue. #}
+  {% if heroPhoto is defined %}
+    <link rel="preload" as="image" imagesrcset="{{ heroPhoto.srcset }}" imagesizes="{{ heroPhoto.sizes }}" fetchpriority="high">
+  {% endif %}
   {{ craft.vite.script('src/main.js') }}
   {# Contenu HTML pour les robots : masqué jusqu'au montage de Vue (qui le remplace), visible sans JavaScript #}
   <style>.prerender { display: none; }</style>
