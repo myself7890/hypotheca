@@ -1,0 +1,60 @@
+{#
+  Compléments SEO (SEOmatic), inclus par _layout.twig.
+  Titres, descriptions, images, identité : SEOmatic → Réglages globaux, Paramètres du site et
+  Content SEO (posés par des migrations, modifiables dans l'admin).
+  Ici, seulement ce que l'admin ne sait pas faire : FAQ et grille des taux en JSON-LD.
+-#}
+{%- set entry = entry ?? null -%}
+
+{#- Pas de compte X/Twitter : on retire les balises qui sortiraient « @ » -#}
+{%- do seomatic.tag.get('twitter:creator').include(false) -%}
+{%- do seomatic.tag.get('twitter:site').include(false) -%}
+
+{#- La page (WebPage) est publiée par l'identité du site ; pas de « creator » (agence web) à déclarer -#}
+{%- set identityId = parseEnv(seomatic.site.identity.genericUrl) ~ '#identity' -%}
+{%- do seomatic.jsonLd.get('mainEntityOfPage').setAttributes({ publisher: { id: identityId }, creator: null }) -%}
+{%- do seomatic.jsonLd.get('creator').include(false) -%}
+
+{#- FAQ (JSON-LD) : questions des blocs « Foire aux questions » de la page -#}
+{%- set contentBlocks = entry ? entry.contentBlocks ?? null : null -%}
+{%- if contentBlocks -%}
+  {%- set questions = [] -%}
+  {%- for block in contentBlocks.type('faq').all() -%}
+    {%- for row in block.faqItems ?? [] -%}
+      {%- if row.question|trim and row.answer|trim -%}
+        {%- set questions = questions|merge([{
+          type: 'Question',
+          name: row.question|trim,
+          acceptedAnswer: { type: 'Answer', text: row.answer|trim },
+        }]) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if questions -%}
+    {%- do seomatic.jsonLd.create({ type: 'FAQPage', key: 'faq', mainEntity: questions }) -%}
+  {%- endif -%}
+{%- endif -%}
+
+{#- Taux (JSON-LD) : un prêt hypothécaire par terme de la grille -#}
+{%- if entry and entry.section.handle == 'rates' -%}
+  {%- set loans = [] -%}
+  {%- for row in entry.rateItems ?? [] -%}
+    {%- if row.term|trim and row.rate is numeric -%}
+      {%- set loans = loans|merge([{
+        type: 'MortgageLoan',
+        name: 'Prêt hypothécaire ' ~ row.term|trim,
+        interestRate: row.rate + 0,
+        currency: 'CAD',
+        provider: { id: identityId },
+      }]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if loans -%}
+    {%- do seomatic.jsonLd.create({
+      type: 'ItemList',
+      key: 'rates',
+      name: entry.title,
+      itemListElement: loans|map((loan, i) => { type: 'ListItem', position: i + 1, item: loan }),
+    }) -%}
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,128 @@
+{#
+  Version HTML du contenu de la page, construite à partir du même objet `page` que Vue.
+  Elle sert aux robots qui n'exécutent pas le JavaScript (Bing en partie, aperçus de liens,
+  robots des IA) et aux visiteurs sans JavaScript. Vue la remplace au montage.
+  Masquée en attendant (voir _layout.twig) pour éviter un flash de texte sans style.
+#}
+{%- set home = page.home -%}
+
+{#- 4,79 % comme dans la grille Vue -#}
+{%- macro rate(x) %}{{ x is null ? '—' : x|number_format(2, ',', ' ') ~ ' %' }}{% endmacro -%}
+
+{%- macro blocks(blocks) -%}
+  {%- for b in blocks ?? [] -%}
+    {%- if b.type == 'imageText' -%}
+      <section id="{{ b.slug }}">
+        {%- if b.image %}<img src="{{ b.image.url }}" alt="{{ b.image.alt }}" loading="lazy">{% endif -%}
+        <h2>{{ b.title }}</h2>
+        <p>{{ b.text }}</p>
+      </section>
+    {%- elseif b.type == 'quote' -%}
+      <figure>
+        <blockquote>{{ b.text }}</blockquote>
+        {%- if b.author %}<figcaption>{{ b.author }}</figcaption>{% endif -%}
+      </figure>
+    {%- elseif b.type == 'stats' -%}
+      <section>
+        {%- if b.title %}<h2>{{ b.title }}</h2>{% endif -%}
+        <ul>{% for s in b.items %}<li>{{ s.value }} {{ s.label }}</li>{% endfor %}</ul>
+      </section>
+    {%- elseif b.type == 'steps' -%}
+      <section>
+        {%- if b.title %}<h2>{{ b.title }}</h2>{% endif -%}
+        <ol>{% for s in b.items %}<li><h3>{{ s.title }}</h3><p>{{ s.description }}</p></li>{% endfor %}</ol>
+      </section>
+    {%- elseif b.type == 'faq' -%}
+      <section>
+        {%- if b.title %}<h2>{{ b.title }}</h2>{% endif -%}
+        {%- for q in b.items %}<h3>{{ q.question }}</h3><p>{{ q.answer }}</p>{% endfor -%}
+      </section>
+    {%- elseif b.type == 'cta' -%}
+      <section>
+        <h2>{{ b.title }}</h2>
+        {%- if b.text %}<p>{{ b.text }}</p>{% endif -%}
+        {%- if b.label and b.url %}<a href="{{ b.url }}">{{ b.label }}</a>{% endif -%}
+      </section>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endmacro -%}
+
+<div class="prerender">
+  <header>
+    <nav aria-label="Navigation principale">
+      {%- for item in page.nav %}<a href="{{ item.href }}">{{ item.label }}</a> {% endfor -%}
+      <a href="{{ page.requestUrl }}">Demande en ligne</a>
+    </nav>
+  </header>
+
+  <main>
+    {%- if home -%}
+      <section>
+        {%- if home.photo %}<img src="{{ home.photo.url }}" alt="{{ home.photo.alt }}">{% endif -%}
+        <p>{{ home.brokerName }}, courtière hypothécaire</p>
+        {#- h1 sur l'accueil ; ailleurs la page a son propre h1 -#}
+        {%- set heroTag = page.name == 'home' ? 'h1' : 'p' -%}
+        <{{ heroTag }}>{{ home.title }}</{{ heroTag }}>
+        {%- if page.contact.phone %}<p><a href="tel:{{ page.contact.phone|replace('/[^0-9+]/', '') }}">{{ page.contact.phone }}</a></p>{% endif -%}
+      </section>
+    {%- endif -%}
+
+    {%- if page.name == 'rates' -%}
+      {%- set rates = page.rates -%}
+      <section>
+        {%- if rates.kicker %}<p>{{ rates.kicker }}</p>{% endif -%}
+        <h1>{{ rates.title }}</h1>
+        {%- if rates.intro %}<p>{{ rates.intro }}</p>{% endif -%}
+        {%- if rates.items -%}
+          {%- set hasPosted = rates.items|filter(r => r.posted is not null)|length > 0 -%}
+          <table>
+            <caption>Taux hypothécaires par terme</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">Hypotheca</th>{% if hasPosted %}<th scope="col">Affiché</th>{% endif %}</tr></thead>
+            <tbody>
+              {%- for row in rates.items -%}
+                <tr><th scope="row">{{ row.term }}</th><td>{{ _self.rate(row.rate) }}</td>{% if hasPosted %}<td>{{ _self.rate(row.posted) }}</td>{% endif %}</tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+          {%- if rates.updatedAt %}<p>Mis à jour le {{ rates.updatedAt }}</p>{% endif -%}
+          {%- if rates.note %}<p>{{ rates.note }}</p>{% endif -%}
+        {%- endif -%}
+        {%- for d in rates.definitions|merge(rates.asides) %}<p><strong>{{ d.term }}</strong> : {{ d.text }}</p>{% endfor -%}
+      </section>
+      {{- _self.blocks(page.blocks) -}}
+      {%- if rates.contactKicker or rates.contactText -%}
+        <section>
+          {%- if rates.contactKicker %}<p>{{ rates.contactKicker }}</p>{% endif -%}
+          {%- if rates.contactText %}<p>{{ rates.contactText }}</p>{% endif -%}
+          <a href="{{ page.requestUrl }}">Me contacter</a>
+        </section>
+      {%- endif -%}
+
+    {%- elseif page.name == 'request' -%}
+      {%- set request = page.request -%}
+      <section>
+        {%- if request.kicker %}<p>{{ request.kicker }}</p>{% endif -%}
+        <h1>{{ request.title }}</h1>
+        {%- if request.intro %}<p>{{ request.intro }}</p>{% endif -%}
+      </section>
+
+    {%- else -%}
+      {%- if home and home.intro -%}
+        <section>
+          <p>{{ home.intro }}</p>
+          {%- if home.ctaLabel %}<a href="{{ page.requestUrl }}">{{ home.ctaLabel }}</a>{% endif -%}
+        </section>
+      {%- endif -%}
+      {{- _self.blocks(page.blocks) -}}
+    {%- endif -%}
+  </main>
+
+  <footer>
+    <h2>Me joindre</h2>
+    <ul>
+      {%- if page.contact.name %}<li>{{ page.contact.name }}, courtière hypothécaire</li>{% endif -%}
+      {%- if page.contact.phone %}<li><a href="tel:{{ page.contact.phone|replace('/[^0-9+]/', '') }}">{{ page.contact.phone }}</a></li>{% endif -%}
+      {%- if page.contact.email %}<li><a href="mailto:{{ page.contact.email }}">{{ page.contact.email }}</a></li>{% endif -%}
+    </ul>
+  </footer>
+</div>

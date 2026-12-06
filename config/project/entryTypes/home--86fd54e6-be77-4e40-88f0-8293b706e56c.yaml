@@ -5,9 +5,11 @@ fieldLayouts:
   82ad3107-81af-47a4-82bf-3ad029dbd10f:
     cardThumbAlignment: end
     tabs:
-      - elementCondition: null
+      -
+        elementCondition: null
         elements:
-          - autocapitalize: true
+          -
+            autocapitalize: true
             autocomplete: false
             autocorrect: true
             class: null
@@ -34,7 +36,8 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
-          - dateAdded: null
+          -
+            dateAdded: null
             editCondition: null
             elementCondition: null
             elementEditCondition: null
@@ -50,7 +53,8 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
-          - dateAdded: null
+          -
+            dateAdded: null
             editCondition: null
             elementCondition: null
             elementEditCondition: null
@@ -66,7 +70,8 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
-          - dateAdded: null
+          -
+            dateAdded: null
             editCondition: null
             elementCondition: null
             elementEditCondition: null
@@ -82,7 +87,8 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
-          - dateAdded: null
+          -
+            dateAdded: null
             editCondition: null
             elementCondition: null
             elementEditCondition: null
@@ -98,7 +104,8 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
-          - dateAdded: null
+          -
+            dateAdded: null
             editCondition: null
             elementCondition: null
             elementEditCondition: null
@@ -114,7 +121,8 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
-          - dateAdded: null
+          -
+            dateAdded: null
             editCondition: null
             elementCondition: null
             elementEditCondition: null
@@ -130,7 +138,8 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
-          - dateAdded: null
+          -
+            dateAdded: null
             editCondition: null
             elementCondition: null
             elementEditCondition: null
@@ -161,4 +170,4 @@ slugTranslationMethod: site
 titleFormat: null
 titleTranslationKeyFormat: null
 titleTranslationMethod: site
-uiLabelFormat: "{title}"
+uiLabelFormat: '{title}'

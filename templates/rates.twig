@@ -1,6 +1,5 @@
 {% extends '_layout.twig' %}
 
-{% set pageTitle = entry.title %}
 {% set homeEntry = craft.entries.section('home').one() %}
 {% set photo = homeEntry ? homeEntry.brokerPhoto.one() : null %}
 
