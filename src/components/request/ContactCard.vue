@@ -15,7 +15,7 @@ const telHref = computed(() =>
     <h2 id="contact-card-title">Me joindre</h2>
     <dl>
       <div v-if="contact.name">
-        <dt>Courtière</dt>
+        <dt>Hypotheca</dt>
         <dd>{{ contact.name }}<br />Courtière hypothécaire</dd>
       </div>
       <div v-if="contact.phone">

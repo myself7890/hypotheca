@@ -81,7 +81,7 @@ const html = computed(() => {
 }
 .embedded .main::before { margin-bottom: clamp(1rem, 3svh, 1.75rem); }
 .embedded .text {
-  max-width: 50ch;
+  max-width: 62ch;
   font-family: var(--font-title);
   font-weight: 500;
   font-size: clamp(1rem, min(2.1vw, 3.2svh), 2.1rem);

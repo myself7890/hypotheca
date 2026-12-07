@@ -33,10 +33,10 @@ const isCurrent = (href) => window.location.pathname === href;
 .header { position: relative; z-index: 10; background: #fff; }
 .header.overlay { position: absolute; inset: 0 0 auto 0; background: none; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
-.nav { display: flex; align-items: center; gap: 1.75rem; }
+.nav { display: flex; align-items: center; gap: 2.5rem; }
 .link {
   font-family: var(--font-title);
-  font-size: 0.8125rem;
+  font-size: 1.125rem;
   font-weight: 500;
   color: var(--c-ink);
   text-decoration: none;
@@ -45,11 +45,13 @@ const isCurrent = (href) => window.location.pathname === href;
 }
 .link[aria-current='page'] { font-weight: 700; border-bottom-color: var(--c-teal); }
 .link:hover { border-bottom-color: var(--c-teal); }
+.bar :deep(.logo img) { height: 64px; }
+.bar .nav :deep(.btn) { font-size: 1.0625rem; padding: 0.9rem 1.8rem; }
 
 @media (max-width: 640px) {
   .link { display: none; }
   .bar { padding-block: 1rem; }
-  .bar :deep(img) { height: 30px; }
-  .bar :deep(.btn) { padding: 0.55rem 1.1rem; }
+  .bar :deep(.logo img) { height: 38px; }
+  .bar .nav :deep(.btn) { font-size: 0.8125rem; padding: 0.55rem 1.1rem; }
 }
 </style>

@@ -61,12 +61,12 @@ defineProps({
 }
 .kicker {
   font-family: var(--font-script);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-size: var(--hero-kicker-size); /* même taille que « …, courtière hypothécaire » du hero */
   line-height: 1.2;
   color: var(--c-teal-dark);
   margin-bottom: 0.35rem;
 }
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.02em; }
+h1 { font-size: var(--hero-title-size); letter-spacing: -0.02em; } /* même taille que le titre du hero */
 .intro { max-width: 40rem; margin-top: 1.1rem; font-size: 1.0625rem; }
 
 @media (max-width: 820px) {
