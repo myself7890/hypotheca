@@ -10,21 +10,33 @@ const props = defineProps({
 // Mêmes listes et mêmes règles que modules/hypotheca/models/RequestForm.php
 const REASONS = [
   { id: 'purchase', label: 'Achat' },
-  { id: 'renewal', label: 'Renouvellement' },
+  { id: 'preapproval', label: 'Pré-autorisation' },
+  { id: 'renewal', label: 'Renouvellement ou transfert' },
   { id: 'refinance', label: 'Refinancement' },
   { id: 'heloc', label: 'Marge de crédit hypothécaire' },
   { id: 'other', label: 'Autre' },
+];
+const TIMELINES = [
+  { id: 'now', label: 'Immédiat' },
+  { id: '0-3', label: '0 à 3 mois' },
+  { id: '3-6', label: '3 à 6 mois' },
 ];
 const CONTACT_PREFS = [
   { id: 'call', label: 'Un retour d’appel' },
   { id: 'email', label: 'Une réponse par courriel' },
 ];
+const CONTACT_TIMES = [
+  { id: 'any', label: 'Peu importe' },
+  { id: 'morning', label: 'En avant-midi' },
+  { id: 'afternoon', label: 'En après-midi' },
+  { id: 'evening', label: 'En soirée' },
+];
 
 const form = reactive({
   firstName: '', lastName: '', job: '', location: '',
   coFirstName: '', coLastName: '', coJob: '',
-  reason: 'purchase', amount: '',
-  phone: '', email: '', contactPref: 'call', message: '',
+  reason: 'purchase', amount: '', timeline: 'now',
+  phone: '', email: '', contactPref: 'call', contactTime: 'any', message: '',
 });
 const honeypot = ref('');
 const errors = ref({});
@@ -33,14 +45,13 @@ const formError = ref('');
 const formEl = ref(null);
 const doneEl = ref(null);
 
-const REQUIRED = ['firstName', 'lastName', 'job', 'location', 'phone'];
+const REQUIRED = ['firstName', 'lastName', 'job', 'location', 'phone', 'email'];
 
 function validate() {
   const e = {};
   for (const key of REQUIRED) if (!form[key].trim()) e[key] = 'Ce champ est obligatoire.';
   const email = form.email.trim();
-  if (!email && form.contactPref === 'email') e.email = 'Indiquez votre courriel pour recevoir une réponse par courriel.';
-  else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = 'Ce courriel n’est pas valide.';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = 'Ce courriel n’est pas valide.';
   const phone = form.phone.trim();
   if (phone && (phone.replace(/\D/g, '').length < 10 || !/^[\d\s().+-]+$/.test(phone))) {
     e.phone = 'Ce numéro de téléphone n’est pas valide.';
@@ -179,6 +190,12 @@ const fieldProps = (key) => ({
           </div>
           <p v-if="errors.amount" :id="'req-amount-error'" class="error">{{ errors.amount }}</p>
         </div>
+        <div class="field">
+          <label for="req-timeline">Date souhaitée</label>
+          <select id="req-timeline" v-model="form.timeline">
+            <option v-for="t in TIMELINES" :key="t.id" :value="t.id">{{ t.label }}</option>
+          </select>
+        </div>
       </div>
     </fieldset>
 
@@ -191,15 +208,21 @@ const fieldProps = (key) => ({
           <p v-if="errors.phone" :id="'req-phone-error'" class="error">{{ errors.phone }}</p>
         </div>
         <div class="field">
-          <label for="req-email">Courriel <span v-if="form.contactPref === 'email'" class="req" aria-hidden="true">*</span></label>
-          <input v-bind="fieldProps('email')" v-model="form.email" type="email" autocomplete="email" :required="form.contactPref === 'email'" @input="clearError('email')" />
+          <label for="req-email">Courriel <span class="req" aria-hidden="true">*</span></label>
+          <input v-bind="fieldProps('email')" v-model="form.email" type="email" autocomplete="email" required @input="clearError('email')" />
           <p v-if="errors.email" :id="'req-email-error'" class="error">{{ errors.email }}</p>
         </div>
       </div>
       <div class="field">
         <label for="req-contactPref">Je désire…</label>
-        <select id="req-contactPref" v-model="form.contactPref" @change="clearError('email')">
+        <select id="req-contactPref" v-model="form.contactPref">
           <option v-for="c in CONTACT_PREFS" :key="c.id" :value="c.id">{{ c.label }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="req-contactTime">Meilleur moment pour vous joindre</label>
+        <select id="req-contactTime" v-model="form.contactTime">
+          <option v-for="t in CONTACT_TIMES" :key="t.id" :value="t.id">{{ t.label }}</option>
         </select>
       </div>
       <div class="field">
@@ -301,9 +324,12 @@ select {
   background: var(--c-ink);
   color: #fff;
   font: 700 0.9375rem var(--font-title);
-  transition: background 0.15s;
+  transition: background 0.2s, transform 0.2s;
 }
-.submit:hover, .submit:focus-visible { background: #1f2b3b; }
+.submit:hover:not(:disabled), .submit:focus-visible { background: var(--c-pink); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .submit:hover:not(:disabled), .submit:focus-visible { transform: none; }
+}
 .submit:focus-visible { outline: 3px solid rgb(65 174 196 / 0.5); outline-offset: 2px; }
 .submit:disabled { opacity: 0.7; cursor: progress; }
 

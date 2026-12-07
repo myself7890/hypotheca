@@ -45,6 +45,12 @@ const bannerStyle = computed(() =>
           </span>
           {{ contact.phone }}
         </a>
+        <a v-if="contact.email" :href="`mailto:${contact.email}`" class="phone email">
+          <span class="phone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+          </span>
+          {{ contact.email }}
+        </a>
       </div>
     </div>
   </div>
@@ -105,7 +111,7 @@ const bannerStyle = computed(() =>
 
 .copy { align-self: center; padding-bottom: 1.5rem; max-width: 40rem; display: flex; flex-direction: column; align-items: flex-start; }
 /* Marine plutôt que turquoise : reste lisible quand il passe sur une facette turquoise. */
-.kicker { font-family: var(--font-script); font-size: clamp(1.15rem, min(1.9vw, 3.4svh), 1.75rem); color: var(--c-ink); line-height: 1.2; margin-bottom: 0.5rem; }
+.kicker { font-family: var(--font-script); font-size: var(--hero-kicker-size); color: var(--c-ink); line-height: 1.2; margin-bottom: 0.5rem; }
 /* Taille liée à la largeur ET à la hauteur : le titre doit tenir dans la demi-hauteur de la bannière. */
 .title {
   margin: 0;
@@ -113,7 +119,8 @@ const bannerStyle = computed(() =>
   font-weight: 800;
   line-height: 1.1;
   color: var(--c-ink);
-  font-size: clamp(1.5rem, min(3.6vw, 5.6svh), 3rem);
+  font-size: var(--hero-title-size);
+  font-style: italic;
   letter-spacing: -0.02em;
   max-width: 18ch;
 }
@@ -150,10 +157,17 @@ const bannerStyle = computed(() =>
   place-items: center;
   background: var(--c-ink);
   color: #fff;
-  transition: background 0.15s;
+  transition: background 0.2s, transform 0.2s;
 }
 .phone-icon svg { width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.phone:hover .phone-icon, .phone:focus-visible .phone-icon { background: var(--c-teal); }
+.phone:hover .phone-icon, .phone:focus-visible .phone-icon { background: var(--c-pink); transform: rotate(-12deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .phone:hover .phone-icon, .phone:focus-visible .phone-icon { transform: none; }
+}
+/* Courriel sous le téléphone, même taille */
+.email { margin-top: clamp(0.4rem, 1.2svh, 0.75rem); }
+/* Très petits écrans (< 360 px) : l'adresse déborderait sinon */
+@media (max-width: 359px) { .email { font-size: 1.05rem; } }
 
 @media (max-width: 820px) {
   .inner { grid-template-columns: 1fr; grid-template-rows: auto; align-items: start; padding-top: 5.5rem; }

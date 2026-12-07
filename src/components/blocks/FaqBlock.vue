@@ -31,7 +31,12 @@ summary::after {
   content: '+'; flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%;
   background: var(--c-sky); color: var(--c-ink); font-size: 1.1rem; transition: transform 0.2s, background 0.2s;
 }
+summary:hover::after { background: var(--c-pink); color: #fff; transform: rotate(90deg); }
 details[open] summary::after { content: '\2212'; background: var(--c-teal); color: #fff; }
+details[open] summary:hover::after { background: var(--c-pink); transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  summary:hover::after { transform: none; }
+}
 summary:focus-visible { outline: 2px solid var(--c-teal); outline-offset: 2px; }
 p { padding-bottom: 1.25rem; font-size: 0.9375rem; max-width: 60ch; white-space: pre-line; }
 </style>

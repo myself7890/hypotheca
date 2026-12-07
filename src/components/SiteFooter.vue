@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
     </div>
-    <p class="container legal">© {{ year }} Hypotheca. Tous droits réservés.</p>
+    <p class="container legal">© {{ year }} Line Dandurand. Tous droits réservés.</p>
   </footer>
 </template>
 
@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
 .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
 .footer.flush { margin-top: 0; }
 .col h3 { font-size: 0.8125rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 1rem; }
 a { text-decoration: none; }
 a:hover { text-decoration: underline; }
 .legal { margin-top: 3.5rem; font-size: 0.6875rem; }

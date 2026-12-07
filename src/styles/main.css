@@ -3,6 +3,7 @@
   --c-teal: #41aec4;
   --c-teal-dark: #217a8d; /* texte turquoise lisible sur fond pâle */
   --c-lime: #b0c80a;
+  --c-pink: #c100aa; /* mauve de la charte (PMS 246 C) : accent des hovers */
   --c-sky: #d9f0f6;
   --c-sage: #ebf0cb;
   --c-mist: #ececee;
@@ -12,7 +13,10 @@
   --font-body: 'Open Sans Variable', system-ui, sans-serif;
   --font-script: 'Caveat Variable', cursive;
   --gutter: clamp(1.25rem, 5vw, 3.2rem);
-  --max: 1200px;
+  --max: 1600px;
+  /* Tailles du hero, réutilisées par les titres de pages qui doivent s'y aligner */
+  --hero-kicker-size: clamp(1.4rem, min(2.5vw, 4.4svh), 2.4rem);
+  --hero-title-size: clamp(1.25rem, min(2.7vw, 4.2svh), 2.25rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

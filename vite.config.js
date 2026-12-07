@@ -24,6 +24,11 @@ export default defineConfig(({ command }) => ({
     port: 5173,
     strictPort: true,
     origin: 'https://hypotheca.ddev.site:5173',
-    cors: { origin: /https?:\/\/([A-Za-z0-9\-.]+)?(\.ddev\.site)(?::\d+)?$/ },
+    cors: {
+      origin: [
+        /https?:\/\/([A-Za-z0-9\-.]+)?(\.ddev\.site)(?::\d+)?$/,
+        /^https?:\/\/(localhost|127\.0\.0\.1)(?::\d+)?$/, // site ouvert via le port local de ddev
+      ],
+    },
   },
 }));
