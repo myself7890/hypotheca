@@ -19,10 +19,14 @@ defineProps({
   font-weight: 700;
   font-size: 0.8125rem;
   text-decoration: none;
-  transition: background 0.15s, transform 0.15s;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); }
 .dark { background: var(--c-ink); color: #fff; }
-.dark:hover, .dark:focus-visible { background: #1f2b3b; }
+.dark:hover, .dark:focus-visible { background: var(--c-pink); }
 .light { background: #fff; color: var(--c-ink); }
-.light:hover, .light:focus-visible { background: var(--c-sky); transform: translateY(-1px); }
+.light:hover, .light:focus-visible { background: var(--c-sky); color: var(--c-pink); }
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:focus-visible { transform: none; }
+}
 </style>

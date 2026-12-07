@@ -69,9 +69,12 @@ const html = computed(() => {
   text-decoration-color: var(--c-teal);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.2s, color 0.2s;
 }
-.text :deep(a:hover) {
-  text-decoration-color: var(--c-lime);
+.text :deep(a:hover),
+.text :deep(a:focus-visible) {
+  color: var(--c-pink);
+  text-decoration-color: var(--c-pink);
 }
 
 /* Version hero : grand texte d'accroche sous la bannière.
@@ -103,7 +106,8 @@ const html = computed(() => {
 }
 .embedded .text :deep(a:hover),
 .embedded .text :deep(a:focus-visible) {
-  background-color: rgba(176, 200, 10, 0.25);
+  color: var(--c-ink);
+  background-color: rgba(193, 0, 170, 0.14);
 }
 .embedded :deep(.btn) { font-size: 0.9rem; padding: 0.85rem 1.75rem; }
 </style>

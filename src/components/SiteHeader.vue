@@ -41,10 +41,17 @@ const isCurrent = (href) => window.location.pathname === href;
   color: var(--c-ink);
   text-decoration: none;
   padding-block: 0.4rem;
-  border-bottom: 2px solid transparent;
+  /* Soulignement dessiné en fond : se déploie de gauche à droite au survol */
+  background: linear-gradient(var(--c-pink), var(--c-pink)) left bottom / 0 2px no-repeat;
+  transition: background-size 0.25s ease;
 }
-.link[aria-current='page'] { font-weight: 700; border-bottom-color: var(--c-teal); }
-.link:hover { border-bottom-color: var(--c-teal); }
+.link[aria-current='page'] {
+  font-weight: 700;
+  background-image: linear-gradient(var(--c-teal), var(--c-teal));
+  background-size: 100% 2px;
+}
+.link:hover, .link:focus-visible { background-size: 100% 2px; }
+.link[aria-current='page']:hover { background-image: linear-gradient(var(--c-pink), var(--c-pink)); }
 .bar :deep(.logo img) { height: 64px; }
 .bar .nav :deep(.btn) { font-size: 1.0625rem; padding: 0.9rem 1.8rem; }
 

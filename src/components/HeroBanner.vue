@@ -157,10 +157,13 @@ const bannerStyle = computed(() =>
   place-items: center;
   background: var(--c-ink);
   color: #fff;
-  transition: background 0.15s;
+  transition: background 0.2s, transform 0.2s;
 }
 .phone-icon svg { width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.phone:hover .phone-icon, .phone:focus-visible .phone-icon { background: var(--c-teal); }
+.phone:hover .phone-icon, .phone:focus-visible .phone-icon { background: var(--c-pink); transform: rotate(-12deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .phone:hover .phone-icon, .phone:focus-visible .phone-icon { transform: none; }
+}
 /* Courriel sous le téléphone, même taille */
 .email { margin-top: clamp(0.4rem, 1.2svh, 0.75rem); }
 /* Très petits écrans (< 360 px) : l'adresse déborderait sinon */

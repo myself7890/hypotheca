@@ -324,9 +324,12 @@ select {
   background: var(--c-ink);
   color: #fff;
   font: 700 0.9375rem var(--font-title);
-  transition: background 0.15s;
+  transition: background 0.2s, transform 0.2s;
 }
-.submit:hover, .submit:focus-visible { background: #1f2b3b; }
+.submit:hover:not(:disabled), .submit:focus-visible { background: var(--c-pink); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .submit:hover:not(:disabled), .submit:focus-visible { transform: none; }
+}
 .submit:focus-visible { outline: 3px solid rgb(65 174 196 / 0.5); outline-offset: 2px; }
 .submit:disabled { opacity: 0.7; cursor: progress; }
 
