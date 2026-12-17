@@ -27,6 +27,23 @@ fieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
+            fieldUid: 62308baf-e599-45b6-b5e8-5248b240d002 # Numéro de certificat AMF
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d85b7f5a-3a30-473e-b5ac-101b73290f39
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
             fieldUid: 2ae091ad-67ef-4487-ba04-d2f117fa81cd # Téléphone
             handle: null
             instructions: null

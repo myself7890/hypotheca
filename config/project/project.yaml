@@ -1,4 +1,4 @@
-dateModified: 1797467650
+dateModified: 1797469581
 email:
   fromEmail: admin@hypotheca.ddev.site
   fromName: Hypotheca
@@ -39,6 +39,7 @@ meta:
     971df287-e175-4858-ad23-08dfdd763ecd: Auteur # Auteur
     9213aefa-01ce-4012-bd70-344bc90a1652: Courriel # Courriel
     9934b111-3bda-413b-b440-4f3d8e2ad0c7: 'Lien du bouton' # Lien du bouton
+    62308baf-e599-45b6-b5e8-5248b240d002: 'Numéro de certificat AMF' # Numéro de certificat AMF
     32605802-1d88-4426-8485-85f34ee3d95f: Citation # Citation
     ab9a2f29-79cd-4dd2-a081-bcf72fef4039: Étapes # Étapes
     ac18bf3d-7f26-47b1-b4db-df6c09f6f8a2: 'Libellé du bouton' # Libellé du bouton

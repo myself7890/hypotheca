@@ -122,6 +122,7 @@
     <h2>Me joindre</h2>
     <ul>
       {%- if page.contact.name %}<li>{{ page.contact.name }}, courtière hypothécaire</li>{% endif -%}
+      {%- if page.contact.amfCertificate %}<li>Certificat AMF nº {{ page.contact.amfCertificate }}</li>{% endif -%}
       {%- if page.contact.phone %}<li><a href="tel:{{ page.contact.phone|replace('/[^0-9+]/', '') }}">{{ page.contact.phone }}</a></li>{% endif -%}
       {%- if page.contact.email %}<li><a href="mailto:{{ page.contact.email }}">{{ page.contact.email }}</a></li>{% endif -%}
     </ul>
