@@ -36,7 +36,7 @@
     title: homeEntry.heroTitle,
     bio: homeEntry.brokerBio,
     licenseNotice: homeEntry.licenseNotice,
-    intro: homeEntry.introText,
+    intro: (homeEntry.introText ~ '')|trim,
     ctaLabel: homeEntry.ctaLabel,
     photo: heroPhoto ?? null,
     background: homeBg ? homeBg.getUrl({ width: 2400 }) : null,
