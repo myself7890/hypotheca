@@ -34,7 +34,7 @@ const fmt = (x) => (x === null ? '—' : percent(x));
     </table>
     <div class="meta">
       <p v-if="updatedAt">Mis à jour le {{ updatedAt }}</p>
-      <p v-if="note" class="note">{{ note }}</p>
+      <div v-if="note" class="note rich" v-html="note"></div>
     </div>
   </div>
 </template>
@@ -72,5 +72,5 @@ tbody tr:nth-child(even) { background: #fafbfc; }
   font-size: 0.6875rem;
   color: #7b818c;
 }
-.note { margin-left: auto; font-style: italic; text-align: right; white-space: pre-line; }
+.note { margin-left: auto; font-style: italic; text-align: right; }
 </style>

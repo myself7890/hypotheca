@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import AppButton from "./AppButton.vue";
+import { linkTerms } from "@/lib/richText.js";
 
 const props = defineProps({
   text: { type: String, default: "" },
@@ -10,31 +11,21 @@ const props = defineProps({
   embedded: Boolean, // true : grand texte d'accroche dans le hero
 });
 
-const escapeHtml = (s) =>
-  s.replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-// Transforme chaque nom de service trouvé dans le texte en lien d'ancrage.
-const html = computed(() => {
-  let out = escapeHtml(props.text);
-  for (const s of props.blocks.filter((b) => b.type === "imageText")) {
-    const re = new RegExp(`\\b(${escapeRe(escapeHtml(s.title))})`, "i");
-    out = out.replace(re, `<a href="#${s.slug}">$1</a>`);
-  }
-  return out;
-});
+// Texte HTML (CKEditor) : chaque nom de service trouvé devient un lien d'ancrage.
+const html = computed(() =>
+  linkTerms(
+    props.text,
+    props.blocks
+      .filter((b) => b.type === "imageText")
+      .map((s) => ({ term: s.title, href: `#${s.slug}` })),
+  ),
+);
 </script>
 
 <template>
   <section class="intro container" :class="{ embedded }">
     <div class="main">
-      <p class="text" v-html="html"></p>
+      <div class="text rich" v-html="html"></div>
       <AppButton :href="requestUrl">{{ ctaLabel }}</AppButton>
     </div>
   </section>

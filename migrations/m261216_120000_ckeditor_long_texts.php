@@ -88,7 +88,7 @@ class m261216_120000_ckeditor_long_texts extends Migration
         }
         $paragraphs = preg_split('/\n\s*\n/', $text);
         $html = array_map(
-            fn(string $p) => '<p>' . str_replace("\n", '<br>', htmlspecialchars(trim($p), ENT_QUOTES | ENT_HTML5, 'UTF-8', false)) . '</p>',
+            fn(string $p) => '<p>' . str_replace("\n", '<br>', htmlspecialchars(trim($p), ENT_NOQUOTES | ENT_HTML5, 'UTF-8', false)) . '</p>',
             $paragraphs,
         );
         return implode('', $html);

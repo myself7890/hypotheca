@@ -42,6 +42,21 @@ h1, h2, h3 {
 p { margin: 0; }
 a { color: inherit; }
 
+/* Texte mis en forme dans CKEditor (longs textes) : paragraphes, listes, liens. */
+.rich > * { margin: 0; }
+.rich > * + * { margin-top: 0.75em; }
+.rich ul, .rich ol { padding-left: 1.25em; }
+.rich li + li { margin-top: 0.25em; }
+.rich strong { font-weight: 700; }
+.rich a {
+  text-decoration: underline;
+  text-decoration-color: var(--c-teal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.rich a:hover, .rich a:focus-visible { color: var(--c-pink); text-decoration-color: var(--c-pink); }
+
 .container {
   width: min(100% - 2 * var(--gutter), var(--max));
   margin-inline: auto;

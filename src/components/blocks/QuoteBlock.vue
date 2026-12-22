@@ -8,7 +8,7 @@ defineProps({ block: { type: Object, required: true } });
       <svg class="mark" viewBox="0 0 48 36" aria-hidden="true">
         <path d="M0 36V20C0 8 6 1.5 18 0v7C11.500 8.500 9 12 9 17h9v19H0zm27 0V20C27 8 33 1.500 45 0v7c-6.500 1.500-9 5-9 10h9v19H27z" />
       </svg>
-      <blockquote>{{ block.text }}</blockquote>
+      <blockquote class="rich" v-html="block.text"></blockquote>
       <figcaption v-if="block.author">{{ block.author }}</figcaption>
     </figure>
   </section>
@@ -28,7 +28,7 @@ defineProps({ block: { type: Object, required: true } });
 blockquote {
   position: relative; z-index: 1; margin: 0; max-width: 34ch;
   font-family: var(--font-title); font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-  line-height: 1.35; color: var(--c-ink); white-space: pre-line;
+  line-height: 1.35; color: var(--c-ink);
 }
 figcaption { position: relative; z-index: 1; margin-top: 1.25rem; font-family: var(--font-script); font-size: 1.5rem; color: var(--c-teal); }
 </style>

@@ -119,7 +119,8 @@ const fieldProps = (key) => ({
     <span class="done-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
     </span>
-    <p>{{ success || 'Merci! Votre demande a bien été envoyée.' }}</p>
+    <div v-if="success" class="rich" v-html="success"></div>
+    <p v-else>Merci! Votre demande a bien été envoyée.</p>
   </div>
 
   <form v-else ref="formEl" class="form" novalidate @submit.prevent="submit">
