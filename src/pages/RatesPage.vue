@@ -35,7 +35,7 @@ const asides = computed(() => (props.rates.asides ?? []).map((d) => highlightTer
     <header class="head">
       <p v-if="rates.kicker" class="kicker">{{ rates.kicker }}</p>
       <h1>{{ rates.title }}</h1>
-      <p v-if="rates.intro" class="intro">{{ rates.intro }}</p>
+      <div v-if="rates.intro" class="intro rich" v-html="rates.intro"></div>
     </header>
 
     <div class="main">

@@ -15,11 +15,11 @@
       <section id="{{ b.slug }}">
         {%- if b.image %}<img src="{{ b.image.url }}" alt="{{ b.image.alt }}" loading="lazy">{% endif -%}
         <h2>{{ b.title }}</h2>
-        <p>{{ b.text }}</p>
+        <div>{{ b.text|raw }}</div>
       </section>
     {%- elseif b.type == 'quote' -%}
       <figure>
-        <blockquote>{{ b.text }}</blockquote>
+        <blockquote>{{ b.text|raw }}</blockquote>
         {%- if b.author %}<figcaption>{{ b.author }}</figcaption>{% endif -%}
       </figure>
     {%- elseif b.type == 'stats' -%}
@@ -40,7 +40,7 @@
     {%- elseif b.type == 'cta' -%}
       <section>
         <h2>{{ b.title }}</h2>
-        {%- if b.text %}<p>{{ b.text }}</p>{% endif -%}
+        {%- if b.text %}<div>{{ b.text|raw }}</div>{% endif -%}
         {%- if b.label and b.url %}<a href="{{ b.url }}">{{ b.label }}</a>{% endif -%}
       </section>
     {%- endif -%}
@@ -73,7 +73,7 @@
       <section>
         {%- if rates.kicker %}<p>{{ rates.kicker }}</p>{% endif -%}
         <h1>{{ rates.title }}</h1>
-        {%- if rates.intro %}<p>{{ rates.intro }}</p>{% endif -%}
+        {%- if rates.intro %}<div>{{ rates.intro|raw }}</div>{% endif -%}
         {%- if rates.items -%}
           {%- set hasPosted = rates.items|filter(r => r.posted is not null)|length > 0 -%}
           <table>
@@ -86,7 +86,7 @@
             </tbody>
           </table>
           {%- if rates.updatedAt %}<p>Mis à jour le {{ rates.updatedAt }}</p>{% endif -%}
-          {%- if rates.note %}<p>{{ rates.note }}</p>{% endif -%}
+          {%- if rates.note %}<div>{{ rates.note|raw }}</div>{% endif -%}
         {%- endif -%}
         {%- for d in rates.definitions|merge(rates.asides) %}<p><strong>{{ d.term }}</strong> : {{ d.text }}</p>{% endfor -%}
       </section>
@@ -94,7 +94,7 @@
       {%- if rates.contactKicker or rates.contactText -%}
         <section>
           {%- if rates.contactKicker %}<p>{{ rates.contactKicker }}</p>{% endif -%}
-          {%- if rates.contactText %}<p>{{ rates.contactText }}</p>{% endif -%}
+          {%- if rates.contactText %}<div>{{ rates.contactText|raw }}</div>{% endif -%}
           <a href="{{ page.requestUrl }}">Me contacter</a>
         </section>
       {%- endif -%}
@@ -104,13 +104,13 @@
       <section>
         {%- if request.kicker %}<p>{{ request.kicker }}</p>{% endif -%}
         <h1>{{ request.title }}</h1>
-        {%- if request.intro %}<p>{{ request.intro }}</p>{% endif -%}
+        {%- if request.intro %}<div>{{ request.intro|raw }}</div>{% endif -%}
       </section>
 
     {%- else -%}
       {%- if home and home.intro -%}
         <section>
-          <p>{{ home.intro }}</p>
+          <div>{{ home.intro|raw }}</div>
           {%- if home.ctaLabel %}<a href="{{ page.requestUrl }}">{{ home.ctaLabel }}</a>{% endif -%}
         </section>
       {%- endif -%}
@@ -122,6 +122,7 @@
     <h2>Me joindre</h2>
     <ul>
       {%- if page.contact.name %}<li>{{ page.contact.name }}, courtière hypothécaire</li>{% endif -%}
+      {%- if page.contact.amfCertificate %}<li>Certificat AMF nº {{ page.contact.amfCertificate }}</li>{% endif -%}
       {%- if page.contact.phone %}<li><a href="tel:{{ page.contact.phone|replace('/[^0-9+]/', '') }}">{{ page.contact.phone }}</a></li>{% endif -%}
       {%- if page.contact.email %}<li><a href="mailto:{{ page.contact.email }}">{{ page.contact.email }}</a></li>{% endif -%}
     </ul>

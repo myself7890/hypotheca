@@ -19,7 +19,7 @@ defineProps({
     <header class="head">
       <p v-if="request.kicker" class="kicker">{{ request.kicker }}</p>
       <h1>{{ request.title }}</h1>
-      <p v-if="request.intro" class="intro">{{ request.intro }}</p>
+      <div v-if="request.intro" class="intro rich" v-html="request.intro"></div>
     </header>
 
     <div class="main">

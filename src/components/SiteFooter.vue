@@ -20,6 +20,7 @@ const year = new Date().getFullYear();
         <h3>Me joindre</h3>
         <ul>
           <li>{{ contact.name }}</li>
+          <li v-if="contact.amfCertificate" class="amf">Certificat AMF nº {{ contact.amfCertificate }}</li>
           <li>{{ contact.phone }}</li>
           <li>{{ contact.email }}</li>
         </ul>
@@ -43,6 +44,8 @@ const year = new Date().getFullYear();
 .footer.flush { margin-top: 0; }
 .col h3 { font-size: 0.8125rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 1rem; }
+/* Rattaché visuellement au nom, juste au-dessus */
+.amf { margin-top: -0.4rem; font-size: 0.8125rem; opacity: 0.75; }
 a { text-decoration: none; }
 a:hover { text-decoration: underline; }
 .legal { margin-top: 3.5rem; font-size: 0.6875rem; }

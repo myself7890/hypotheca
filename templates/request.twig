@@ -5,8 +5,8 @@
   request: {
     title: entry.title,
     kicker: entry.kicker,
-    intro: entry.introText,
-    success: entry.requestSuccess,
+    intro: (entry.introText ~ '')|trim,
+    success: (entry.requestSuccess ~ '')|trim,
     action: actionUrl('hypotheca/request/submit'),
     csrf: { name: craft.app.request.csrfParam, value: craft.app.request.csrfToken },
   },

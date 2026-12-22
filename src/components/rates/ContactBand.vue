@@ -22,7 +22,7 @@ const href = computed(() => (props.contact.email ? `mailto:${props.contact.email
       </div>
       <div class="copy">
         <p v-if="kicker" class="kicker">{{ kicker }}</p>
-        <p v-if="text" class="text">{{ text }}</p>
+        <div v-if="text" class="text rich" v-html="text"></div>
       </div>
       <AppButton :href="href">Me contacter</AppButton>
     </div>

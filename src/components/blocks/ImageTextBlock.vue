@@ -19,7 +19,7 @@ defineProps({
     </div>
     <div class="body">
       <h2>{{ block.title }}</h2>
-      <p>{{ block.text }}</p>
+      <div class="rich" v-html="block.text"></div>
     </div>
   </section>
 </template>
@@ -43,7 +43,7 @@ defineProps({
 .tag { font-family: var(--font-title); font-weight: 600; font-size: 0.75rem; color: var(--c-ink); background: #fff; padding: 0.3rem 0.8rem; border-radius: 999px; }
 
 h2 { font-size: 1.5rem; margin-bottom: 0.6rem; }
-.body p { font-size: 0.9375rem; white-space: pre-line; }
+.body .rich { font-size: 0.9375rem; }
 
 @media (max-width: 720px) {
   .row, .row.right { grid-template-columns: 1fr; gap: 1rem; }
