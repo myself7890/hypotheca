@@ -3,7 +3,7 @@
   "prefer-stable": true,
   "require": {
     "craftcms/ckeditor": "^5.11",
-    "craftcms/cms": "^5.9.0",
+    "craftcms/cms": "^5.12.7",
     "nystudio107/craft-seomatic": "^5.0",
     "nystudio107/craft-vite": "^5.0",
     "symfony/resend-mailer": "^7.4",
@@ -31,5 +31,12 @@
     "psr-4": {
       "modules\\": "modules/"
     }
-  }
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://composer.craftcms.com",
+      "canonical": false
+    }
+  ]
 }
