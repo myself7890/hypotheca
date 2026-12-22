@@ -1,4 +1,4 @@
-dateModified: 1797469581
+dateModified: 1797962310
 email:
   fromEmail: admin@hypotheca.ddev.site
   fromName: Hypotheca
@@ -24,6 +24,7 @@ meta:
     7e2e30a6-b081-417d-b29a-06b5cf519c90: 'Encadrés à droite de la grille' # Encadrés à droite de la grille
     8f2f18f7-e60f-4af3-99e0-0ab061612d19: Image # Image
     9a0f4112-d0dd-4812-8ac1-2eccf65f7533: 'Couleur de fond de l’image' # Couleur de fond de l’image
+    9b5deba4-3122-4825-b6c4-84c1c25f2068: SEO # SEO
     21c2d62e-a26a-4e6b-af20-bf878240a929: Chiffres # Chiffres
     39bdcc0a-6629-4884-ab6c-ae349bc1d774: 'Note sous la grille' # Note sous la grille
     056b5902-8b29-46ec-bfd2-2c7cc1592420: 'Grille des taux' # Grille des taux

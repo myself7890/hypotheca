@@ -158,6 +158,29 @@ fieldLayouts:
         name: Contenu
         uid: 3390705f-5fa1-481c-9158-c06c22e25820
         userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9b5deba4-3122-4825-b6c4-84c1c25f2068 # SEO
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 78f7134c-40f0-4e25-87df-1ac7ca17fecc
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 2bd7df04-3e0b-46e1-bf8f-a284d8705ab3
+        userCondition: null
     thumbFieldKey: null
 handle: home
 hasTitleField: true

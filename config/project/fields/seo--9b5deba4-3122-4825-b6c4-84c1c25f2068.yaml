@@ -1,0 +1,20 @@
+columnSuffix: null
+handle: seo
+instructions: 'Laissez vide pour garder les réglages par défaut du site.'
+name: SEO
+searchable: false
+settings:
+  elementDisplayPreviewType: google
+  facebookTabEnabled: false
+  generalEnabledFields:
+    - seoTitle
+    - seoDescription
+    - seoImage
+  generalTabEnabled: true
+  sitemapTabEnabled: false
+  twitterTabEnabled: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: nystudio107\seomatic\fields\SeoSettings
+warning: null
